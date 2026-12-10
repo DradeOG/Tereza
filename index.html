@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você 💙🌻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Camada de partículas no fundo -->
+    <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+    <main class="app-container">
+        <!-- FASE 1: JOGO DA MEMÓRIA -->
+        <section id="game-screen" class="screen active" aria-label="Desafio da Memória">
+            <div class="glass-panel">
+                <span class="badge">Desbloqueio Especial</span>
+                <h1 class="title">Um pequeno desafio para você 🌻</h1>
+                <p class="subtitle">Encontre todos os pares para abrir o que eu guardei aqui.</p>
+
+                <div class="game-stats">
+                    <span>Pares: <strong id="pairs-count">0</strong>/6</span>
+                    <span>Tentativas: <strong id="moves-count">0</strong></span>
+                </div>
+
+                <div id="memory-grid" class="memory-grid"></div>
+            </div>
+        </section>
+
+        <!-- FASE 2: CORAÇÃO CENTRALIZADO -->
+        <section id="heart-screen" class="screen hidden" aria-label="Envelope em Coração">
+            <div class="heart-wrapper">
+                <p id="heart-hint" class="heart-hint">Toque no girassol para abrir 🌻</p>
+
+                <button id="heart-trigger" class="heart-envelope" aria-label="Abrir carta em formato de coração">
+                    <svg class="heart-svg" viewBox="0 0 320 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="heartBaseGrad" x1="160" y1="15" x2="160" y2="275" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#1d4ed8"/>
+                                <stop offset="55%" stop-color="#1e3a8a"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                            <linearGradient id="heartFlapGrad" x1="160" y1="20" x2="160" y2="170" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#3b82f6"/>
+                                <stop offset="100%" stop-color="#1d4ed8"/>
+                            </linearGradient>
+                            <linearGradient id="goldStroke" x1="0" y1="0" x2="320" y2="290" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#fde68a"/>
+                            </linearGradient>
+                            <filter id="heartShadow" x="-15%" y="-15%" width="130%" height="135%">
+                                <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020617" flood-opacity="0.65"/>
+                            </filter>
+                        </defs>
+
+                        <!-- Corpo do Coração -->
+                        <path
+                            d="M160 272C160 272 22 186 22 94C22 50 56 18 98 18C125 18 148 33 160 54C172 33 195 18 222 18C264 18 298 50 298 94C298 186 160 272 160 272Z"
+                            fill="url(#heartBaseGrad)"
+                            stroke="url(#goldStroke)"
+                            stroke-width="4"
+                            filter="url(#heartShadow)"
+                        />
+
+                        <!-- Costura interna pontilhada dourada -->
+                        <path
+                            d="M160 258C160 258 34 178 34 94C34 57 62 30 98 30C122 30 144 44 160 66C176 44 198 30 222 30C258 30 286 57 286 94C286 178 160 258 160 258Z"
+                            stroke="#fde68a"
+                            stroke-opacity="0.55"
+                            stroke-width="1.8"
+                            stroke-dasharray="5 5"
+                        />
+
+                        <!-- Aba superior do envelope -->
+                        <path
+                            class="envelope-flap"
+                            d="M36 86L160 172L284 86C274 46 244 26 218 26C193 26 172 41 160 62C148 41 127 26 102 26C76 26 46 46 36 86Z"
+                            fill="url(#heartFlapGrad)"
+                            stroke="url(#goldStroke)"
+                            stroke-width="2.5"
+                        />
+                    </svg>
+
+                    <!-- Selo de Girassol no Centro -->
+                    <span class="sunflower-seal" aria-hidden="true">🌻</span>
+                </button>
+
+                <button id="replay-game-btn" class="ghost-btn">Refazer o desafio 🌻</button>
+            </div>
+        </section>
+
+        <!-- FASE 3: CARTA ABERTA -->
+        <section id="letter-overlay" class="letter-overlay hidden" aria-modal="true" role="dialog" aria-label="Carta Aberta">
+            <article class="letter-paper">
+                <button class="corner-flower top-left" title="Girassol" aria-label="Girassol decorativo">🌻</button>
+                <button class="corner-flower top-right" title="Girassol" aria-label="Girassol decorativo">🌻</button>
+
+                <div class="letter-header">
+                    <span class="letter-date">Para você, com carinho 💙</span>
+                </div>
+
+                <div class="letter-body">
+                    <p class="letter-quote">
+                        “Eu espero o tempo que for se você um dia estiver do meu lado<br>
+                        independente de tudo que aconteceu, eu sei que vai dar certo”
+                    </p>
+                </div>
+
+                <div class="letter-footer">
+                    <p class="signature">Sempre torcendo por nós 🌻💙</p>
+
+                    <div class="letter-actions">
+                        <button id="hug-btn" class="primary-btn">
+                            Mandar um abraço 💙 <span id="hug-counter" class="hug-badge">0</span>
+                        </button>
+                        <button id="close-letter-btn" class="secondary-btn">Fechar carta</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
